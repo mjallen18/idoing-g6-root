@@ -1,0 +1,2 @@
+(typepermissive blink)
+(typetransition init blink_exec process blink)

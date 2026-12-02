@@ -1,0 +1,42 @@
+QZD G6 head unit: USB stick quick reference
+============================================
+
+Only ONE file named "carupdate" may be in the root of the stick at a time.
+After copying one, insert the stick in the unit and accept the update prompt. The prompt
+can take 5 to 20 seconds to appear. The unit reboots into the recovery, runs the file,
+and reboots back. Each payload writes a log file to the stick.
+
+The stick should be FAT32. The recovery cannot mount exFAT.
+
+10-install-root-hook/carupdate
+    Installs the root hook. Afterwards a folder named qzd_root appears in internal
+    storage; any script named run.sh placed there runs as root and writes run.log.
+    Log: carupdate_root_log.txt (expect "result ok=1").
+
+20-remove-root-hook/carupdate
+    Removes the root hook and restores the original blink.sh. Works even when Android
+    does not start. Log: carupdate_remove_hook_log.txt (expect "result ok=1").
+
+30-recovery-check/carupdate
+    Changes nothing. Records the recovery environment.
+    Log: carupdate_log.txt.
+
+40-restore-stock-partitions/  (carupdate + boot.img + recovery.img + vbmeta.img)
+    Writes the three stock images back to the boot, recovery and vbmeta partitions.
+    Use after a Magisk installation that stops Android from starting.
+    Log: carupdate_restore_log.txt (expect "result ok=1").
+
+50-drop-box-scripts/  (copy into internal storage, into the qzd_root folder, as run.sh)
+    run_root_check.sh   proves that root works (expect "uid=0(root)" in run.log)
+    remove_hook.sh      removes the root hook; reboot afterwards
+    enable_network_adb.sh  starts adbd (network adb on TCP port 7088)
+    authorize_adb_key.sh  authorizes a computer: needs its adbkey.pub in qzd_root too
+
+60-magisk/
+    Magisk-v30.7.apk      the official Magisk app (hash checked)
+    install_app.sh        use as qzd_root/run.sh to install the app
+    install_magisk.sh, boot.sh   the fallback route that leaves the boot image alone
+    check_boot.sh         use as qzd_root/run.sh to record what Magisk changed (read-only)
+
+Copy these three images together, never one alone:
+    boot.img  recovery.img  vbmeta.img

@@ -1,0 +1,2 @@
+1:/(system|oem)/bin/blink		u:object_r:blink_exec:s0
+9:/(system|oem)/bin/blink.sh		u:object_r:blink_exec:s0

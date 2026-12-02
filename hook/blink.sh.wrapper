@@ -1,0 +1,43 @@
+#!/system/bin/sh
+# QZD root hook (installed through recovery). Wraps the stock blink entry point.
+#  - runs the vendor daemon /oem/bin/blink under supervision, as the stock script did
+#  - runs qzd_root/run.sh from internal storage as root whenever it appears
+#  - restores itself if /oem/bin/blink.sh is ever replaced
+export LD_LIBRARY_PATH=/system/apex/com.android.runtime.release/lib64:/oem/lib64:$LD_LIBRARY_PATH
+R=/data/media/0/qzd_root
+TOYBOX=/system/bin/toybox
+(
+    while true; do
+        /oem/bin/blink
+        rc=$?
+        echo "$(date) blink exited rc=$rc" >> $R/hook.log 2>/dev/null
+        sleep 5
+    done
+) &
+n=0
+while [ ! -w /data/media/0 ] && [ $n -lt 90 ]; do sleep 2; n=$((n+1)); done
+mkdir -p $R 2>/dev/null
+echo "$(date) root hook started uid=$(id -u) ctx=$(cat /proc/self/attr/current)" >> $R/hook.log 2>/dev/null
+(
+    while true; do
+        sleep 60
+        if [ -f /oem/bin/blink.hook ] && ! grep -q 'QZD root hook' /oem/bin/blink.sh 2>/dev/null; then
+            if mount -o rw,remount /oem 2>/dev/null; then
+                $TOYBOX cp /oem/bin/blink.hook /oem/bin/blink.sh.tmp && mv -f /oem/bin/blink.sh.tmp /oem/bin/blink.sh
+                chown 0:2000 /oem/bin/blink.sh; chmod 0777 /oem/bin/blink.sh; chcon u:object_r:blink_exec:s0 /oem/bin/blink.sh
+                sync; mount -o ro,remount /oem
+                echo "$(date) blink.sh was changed and has been restored" >> $R/hook.log
+            fi
+        fi
+    done
+) &
+while true; do
+    if [ -f $R/run.sh ]; then
+        sleep 1
+        mv -f $R/run.sh $R/run.last.sh 2>/dev/null
+        sh $R/run.last.sh > $R/run.log 2>&1
+        rc=$?
+        echo "$(date) exit=$rc" >> $R/run.log
+    fi
+    sleep 2
+done

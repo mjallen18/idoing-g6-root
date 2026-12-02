@@ -1,0 +1,82 @@
+=== boot partition check Thu Dec  3 00:18:16 CST 2026 ===
+running as: uid=0(root) gid=0(root) groups=0(root) context=u:r:blink:s0
+--- bootloader / verified boot properties
+[ro.boot.avb_version]: [1.1]
+[ro.boot.bootdevice]: [4804000.ufshc]
+[ro.boot.dynamic_partitions]: [true]
+[ro.boot.flash.locked]: [0]
+[ro.boot.vbmeta.avb_version]: [1.0]
+[ro.boot.vbmeta.device_state]: [unlocked]
+[ro.boot.vbmeta.digest]: [bdf270dc7c9239fc87c5e530170de2cfc5c575b7315284cd5e0976937ff53676]
+[ro.boot.vbmeta.hash_alg]: [sha256]
+[ro.boot.vbmeta.invalidate_on_error]: [yes]
+[ro.boot.vbmeta.size]: [9024]
+[ro.boot.verifiedbootstate]: [orange]
+[ro.boot.veritymode]: [enforcing]
+--- kernel command line
+rcupdate.rcu_expedited=1 rcu_nocbs=0-7 selinux=0 console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 swiotlb=1 earlycon=msm_geni_serial,0x4a90000 loop.max_part=7 cgroup.memory=nokmem,nosocket buildvariant=user androidboot.verifiedbootstate=orange androidboot.keymaster=1 androidboot.vbmeta.device=PARTUUID=921544f4-64aa-c05b-d06b-3930248252ed androidboot.vbmeta.device=PARTUUID=921544f4-64aa-c05b-d06b-3930248252ed androidboot.vbmeta.avb_version=1.0 androidboot.vbmeta.device_state=unlocked androidboot.vbmeta.hash_alg=sha256 androidboot.vbmeta.size=9024 androidboot.vbmeta.digest=bdf270dc7c9239fc87c5e530170de2cfc5c575b7315284cd5e0976937ff53676 androidboot.vbmeta.invalidate_on_error=yes androidboot.veritymode=enforcing androidboot.bootdevice=4804000.ufshc androidboot.boot_devices=soc/4804000.ufshc androidboot.serialno=<redacted> androidboot.pmi632_exist=false androidboot.baseband=msm msm_drm.dsi_display0=dsi_sc7705_720x1280_video_display: androidboot.dtbo_idx=16 androidboot.dtb_idx=7
+--- partitions (size, sha256 of the part the update image fills)
+boot size=67108864 blocks4096=16384 sha256=0274fb157fa726029deb22c71fb31b56073845fe34910ce5d0447db171e9deb4
+bootbak size=67108864 blocks4096=16384 sha256=7f6503a6196ce5df3b681d2091c664c1f553c315fbb78d4bbd53a53385714fa9
+recovery size=100663296 blocks4096=24576 sha256=bae1dcadea31fa52663575ade0568f47d66457a6f7e039ce67e8ef67206bca25
+vbmeta size=65536 blocks4096=2 sha256=d95232d8891177d5f2d2e50cb6fb1d7542fcba56eaebfd9ecc4059662763877a
+vbmetabak size=65536 blocks4096=2 sha256=d95232d8891177d5f2d2e50cb6fb1d7542fcba56eaebfd9ecc4059662763877a
+vbmeta_system size=65536 blocks4096=1 sha256=1aa3d01a728885e03035512071fcd997dedc7db6c843c49c36a81aa71f792bad
+--- stock for comparison:
+boot        fddc67a4696258e14a922c2ca57fb67737c0b546e0eb98d69fcfb06306e8ea0a
+recovery    bae1dcadea31fa52663575ade0568f47d66457a6f7e039ce67e8ef67206bca25
+vbmeta      d95232d8891177d5f2d2e50cb6fb1d7542fcba56eaebfd9ecc4059662763877a
+vbmeta_sys  1aa3d01a728885e03035512071fcd997dedc7db6c843c49c36a81aa71f792bad
+--- Magisk state
+magiskd pid: 581
+/data/adb:
+total 68
+drwx------  6 root   root    4096 2026-12-03 00:17 .
+drwxrwx--x 51 system system  4096 2025-04-23 14:33 ..
+drwxr-xr-x  3 root   root    4096 2025-04-23 14:33 magisk
+----------  1 root   root   40960 2026-12-03 00:17 magisk.db
+drwxr-xr-x  2 root   root    4096 2025-04-23 14:53 modules
+drwxr-xr-x  2 root   root    4096 2025-04-23 14:53 post-fs-data.d
+-rw-r--r--  1 root   root       0 2025-04-23 14:33 sepolicy.rule
+drwxr-xr-x  2 root   root    4096 2025-04-23 14:53 service.d
+
+/data/adb/magisk:
+total 3756
+drwxr-xr-x 3 root root    4096 2025-04-23 14:33 .
+drwx------ 6 root root    4096 2026-12-03 00:17 ..
+-rwxr-xr-x 1 root root    4095 2025-04-23 14:33 addon.d.sh
+-rwxr-xr-x 1 root root    7197 2025-04-23 14:33 boot_patch.sh
+-rwxr-xr-x 1 root root 1710600 1979-11-30 00:00 busybox
+drwxr-xr-x 2 root root    4096 2025-04-23 14:33 chromeos
+-rwxr-xr-x 1 root root    5208 1979-11-30 00:00 init-ld
+-rwxr-xr-x 1 root root  394232 1979-11-30 00:00 magisk
+-rwxr-xr-x 1 root root  256808 2025-04-23 14:33 magisk32
+-rwxr-xr-x 1 root root  788840 1979-11-30 00:00 magiskboot
+-rwxr-xr-x 1 root root  199960 1979-11-30 00:00 magiskinit
+-rwxr-xr-x 1 root root  356584 1979-11-30 00:00 magiskpolicy
+-rwxr-xr-x 1 root root   70013 2025-04-23 14:33 stub.apk
+-rwxr-xr-x 1 root root   20418 2025-04-23 14:33 util_functions.sh
+config: 
+total 8
+drwxr-xr-x 2 root root 4096 2025-04-23 14:53 .
+drwx------ 6 root root 4096 2026-12-03 00:17 ..
+--- /cache/magisk.log (last 40 lines)
+01-01 08:00:10.189   581   581 I : Magisk 30.7(30700) daemon started
+01-01 08:00:10.190   581   581 I : * Device API level: 29
+01-01 08:00:10.190   581   581 E : lsetxattr '/sbin/busybox' 'u:object_r:system_file:s0': : Read-only file system
+01-01 08:00:10.292   581   585 I : ** post-fs-data mode running
+01-01 08:00:10.324   581   585 I : * Initializing Magisk environment
+01-01 08:00:10.363   581   585 I : * Running post-fs-data.d scripts
+01-01 08:00:10.368   581   585 I : * Running module post-fs-data scripts
+01-01 08:00:12.616   581   585 I : ** late_start service mode running
+01-01 08:00:12.616   581   585 I : * Running service.d scripts
+01-01 08:00:12.618   581   585 I : * Running module service scripts
+04-23 14:33:17.086   581   585 I : ** boot-complete triggered
+04-23 14:33:17.108   581   585 I : * Found preinit dir: /data/adb
+--- boot.log from the hook (last 12 lines)
+=== magisk start Thu Jan  1 08:01:36 CST 1970 ===
+running as: uid=0(root) gid=0(root) groups=0(root) context=u:r:blink:s0
+context: u:r:blink:s0  selinux: Permissive
+kernel: 4.14.117-perf  abi: arm64-v8a
+FATAL: /data/adb/magisk/magisk64 not found: run the installer first
+CHECK_DONE

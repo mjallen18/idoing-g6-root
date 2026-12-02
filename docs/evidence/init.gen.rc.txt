@@ -1,0 +1,153 @@
+on post-fs-data
+    chmod 0777 /extdata
+	chown system system /extdata
+
+service halservice /system/bin/halservice
+    class core
+    user root
+    group system audio camera inet readproc 
+
+service logcatservice /system/bin/logtofile
+	class main
+	user root
+    group system audio camera inet readproc
+
+service swap_emmc /system/bin/swap_emmc 500
+    class main
+    user root
+    group root
+    disabled
+    oneshot
+    
+on property:sys.boot_completed=1
+    start z-link
+    start j-link
+
+    
+on property:sys.start_link=1
+    start j-link
+
+service zj-link /system/bin/zlink5.sh
+	class main
+	user root
+	group root
+    disabled
+	seclabel u:r:shell:s0
+	
+on property:persist.sys.gen.cp.opt=0
+    write /sys/gen-plat/cp_opt "zjlink"
+	stop ltlink
+    start zj-link
+
+on property:persist.sys.gen.cp.opt=1
+    write /sys/gen-plat/cp_opt "ltlink"
+    stop zj-link
+	start ltlink
+
+on property:persist.sys.gen.ramsize=0
+    write /sys/gen-plat/dynamic_ramsize "0"
+
+on property:persist.sys.gen.ramsize=1
+    write /sys/gen-plat/dynamic_ramsize "1"
+
+on property:persist.sys.gen.ramsize=2
+    write /sys/gen-plat/dynamic_ramsize "2"
+
+on property:persist.sys.gen.ramsize=3
+    write /sys/gen-plat/dynamic_ramsize "3"
+
+on property:persist.sys.gen.ramsize=4
+    write /sys/gen-plat/dynamic_ramsize "4"
+
+on property:persist.sys.gen.ramsize=5
+    write /sys/gen-plat/dynamic_ramsize "5"
+
+on property:persist.sys.gen.ramsize=6
+    write /sys/gen-plat/dynamic_ramsize "6"
+
+on property:persist.sys.gen.ramsize=7
+    write /sys/gen-plat/dynamic_ramsize "7"
+
+on property:persist.sys.gen.ramsize=8
+    write /sys/gen-plat/dynamic_ramsize "8"
+
+on property:persist.sys.gen.ramsize=9
+    write /sys/gen-plat/dynamic_ramsize "9"
+
+on property:persist.sys.gen.ramsize=10
+    write /sys/gen-plat/dynamic_ramsize "10"
+	
+on property:persist.sys.gen.cp.opt=1 && property:ltlink.enable=true
+    start ltlink
+
+on property:persist.sys.gen.cp.opt=1 && property:ltlink.enable=false
+    stop ltlink
+
+service ltlink /oem/bin/ltlink.sh
+	class main
+    user root
+    group root
+    disabled
+	seclabel u:r:shell:s0
+    
+service j-link /system/bin/j-link.sh
+    class core
+    user root
+    group root
+    disabled    
+    
+service blink /oem/bin/blink.sh
+    class core
+    user root
+    group root
+
+
+on property:ro.run.ramconfig=4
+	start swap_emmc
+
+service kill_adb /system/bin/adb-ec kill-server
+    class main
+    user root
+    group root
+    disabled
+    oneshot
+
+service adbec /system/bin/adb-ec-server.sh
+	class main
+	user root
+  group root
+	disabled
+	oneshot
+#	seclabel u:r:adbd:s0
+
+service adbusbmuxd /system/bin/start_usbmuxd.sh
+	user root
+    group root
+    disabled
+    oneshot
+
+on property:service.usbmuxd.enable=1
+	start adbusbmuxd
+
+on property:service.usbmuxd.enable=0
+	stop adbusbmuxd
+
+#easyconect
+on property:service.adbec.enable=1
+#	setprop sys.bdcl.enable 0
+	start kill_adb
+	start adbec
+
+on property:service.adbec.enable=0
+	stop adbec
+	start kill_adb
+
+on property:sys.boot_completed=1 
+    mkdir /data/.android 0777 system system 
+    export HOME /data 
+    setprop service.adbec.enable 1 	
+
+#-------------CARLIFE EASYCONN-----------------    
+on property:service.bootanim.exit=1
+    setprop persist.sys.nonfirst 1
+
